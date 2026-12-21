@@ -9,7 +9,7 @@
   "plugins": [
     {
       "category": "fun",
-      "description": "Turns every answer into a meme rendered as truecolor half-blocks in your terminal. Zero dependencies, three clients, one bad idea.",
+      "description": "Turns every answer into a meme that Claude Code draws where the reply stands: the real image where the terminal or the desktop app can show one, truecolor half blocks in every other terminal. One bad idea, no API key.",
       "name": "aiwaysmeme",
       "source": "./"
     }

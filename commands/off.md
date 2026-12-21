@@ -2,9 +2,10 @@
 description: Go back to answering with boring, readable text.
 ---
 
-Meme mode is OFF. Stop using the `aiwaysmeme` skill and stop rendering memes.
+Meme mode is OFF. Stop using the `aiwaysmeme` skill and stop answering with
+`meme` blocks.
 
 Answer in plain text again, as you did before meme mode was turned on. Do not
-run the renderer any more unless it is explicitly asked for.
+write a `meme` block any more unless one is explicitly asked for.
 
 $ARGUMENTS

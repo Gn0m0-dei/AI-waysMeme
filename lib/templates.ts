@@ -120,7 +120,7 @@ export const MEME_TEMPLATES: Readonly<Record<MemeTemplate, MemeTemplateSpec>> =
       name: 'Drakeposting',
       aspect: 0.639,
       captions: ['the rejected option', 'the preferred option'],
-      meaning: 'Rejecting A in favour of B. The default comparison meme.',
+      meaning: 'Rejecting A in favour of B.',
     },
     [MemeTemplate.DailyStruggle]: {
       id: MemeTemplate.DailyStruggle,

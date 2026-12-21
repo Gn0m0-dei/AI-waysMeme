@@ -3,12 +3,12 @@
     "name": "Gn0m0-dei",
     "url": "https://github.com/Gn0m0-dei"
   },
-  "description": "Your AI answers in memes rendered inside the terminal. Unnecessary, stupid, and impossible to misread.",
+  "description": "Your AI answers in memes, drawn by Claude Code right in the reply. Unnecessary, stupid, and impossible to misread.",
   "displayName": "AI-waysMeme",
   "homepage": "https://github.com/Gn0m0-dei/AI-waysMeme",
-  "keywords": ["meme", "terminal", "ansi", "fun", "truecolor"],
+  "keywords": ["meme", "terminal", "fun", "truecolor"],
   "license": "MIT",
   "name": "aiwaysmeme",
   "repository": "https://github.com/Gn0m0-dei/AI-waysMeme",
-  "version": "0.1.1"
+  "version": "0.2.0"
 }

@@ -5,14 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/aiwaysmeme"><img alt="npm" src="https://img.shields.io/npm/v/aiwaysmeme?style=flat-square&logo=npm&logoColor=white&color=cb3837" /></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue?style=flat-square&logo=opensourceinitiative&logoColor=white" /></a>
-  <a href="https://www.skills.sh"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-compatible-4b3baf?style=flat-square" /></a>
-  <a href="#claude-code--as-a-plugin"><img alt="Claude Code: plugin" src="https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square&logo=claude&logoColor=white" /></a>
-  <a href="#opencode"><img alt="opencode: plugin" src="https://img.shields.io/badge/opencode-plugin-000000?style=flat-square&logo=opencode&logoColor=white" /></a>
-  <a href="#pi"><img alt="pi: package" src="https://img.shields.io/badge/pi-package-6e56cf?style=flat-square" /></a>
-  <a href="#how-it-works-for-the-three-people-who-care"><img alt="Dependencies: zero" src="https://img.shields.io/badge/dependencies-0-success?style=flat-square" /></a>
-  <a href="#requirements"><img alt="Terminal: truecolor" src="https://img.shields.io/badge/terminal-truecolor-ff69b4?style=flat-square" /></a>
+  <a href="#install"><img alt="Claude Code: plugin" src="https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square&logo=claude&logoColor=white" /></a>
+  <a href="#where-it-draws"><img alt="Terminal: truecolor" src="https://img.shields.io/badge/terminal-truecolor-ff69b4?style=flat-square" /></a>
   <a href="https://github.com/Gn0m0-dei/AI-waysMeme/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Gn0m0-dei/AI-waysMeme?style=flat-square&label=Stars" /></a>
 </p>
 
@@ -28,19 +23,16 @@
 </p>
 
 Your AI assistant explains things with paragraphs. Paragraphs are for people who
-have time. AI-waysMeme makes it answer with a meme, rendered **inside your
-terminal** — no image viewer, no browser, no web UI.
+have time. AI-waysMeme makes Claude Code answer with a meme, drawn **right in
+the reply** — no image viewer, no browser, no web UI.
 
 It is not a meme bolted onto a real answer. The meme **is** the answer.
 
-Built on the open [Agent Skills](https://www.skills.sh) standard, so it works
-with any compatible agent — Claude Code, opencode, pi, and others.
-
 ## How you use it
 
-Turn it on and keep talking to your assistant exactly as you did before. Ask a
-question, describe a problem, paste an error. The answer comes back as a meme —
-and the meme has to actually answer you.
+Turn it on and keep talking to Claude exactly as you did before. Ask a question,
+describe a problem, paste an error. The answer comes back as a meme — and the
+meme has to actually answer you.
 
 ```
 › /aiwaysmeme:on
@@ -62,8 +54,8 @@ and the meme has to actually answer you.
 › /aiwaysmeme:off
 ```
 
-Those boxes are the meme itself, drawn in your terminal — the real thing is the
-image, not ASCII art.
+Those boxes stand in for the meme itself — what you get is the picture, not
+ASCII art.
 
 | Command | What it does |
 |---|---|
@@ -77,211 +69,238 @@ anyway.
 The template is chosen by meaning, not at random. `khaby-lame` is the one-liner
 you missed, `patrick` is moving a problem instead of solving it, `same` is the
 two things you swore were different. Used against its meaning a meme is just a
-picture, so each one carries a documented meaning the assistant matches against
+picture, so each one carries a documented meaning the model matches against
 your question.
-
-## How it looks
-
-Two tiers, picked automatically. Nothing to configure.
-
-| Your terminal | What you get |
-|---|---|
-| Warp, iTerm2, WezTerm, kitty, Ghostty | The real PNG, drawn by the terminal itself. Captions of any length, baked in. |
-| Anything else with truecolor | Truecolor half blocks. Captions up to 15 characters are baked in; longer ones are printed as terminal text beside the image. |
-
-## Requirements
-
-- An agent that supports [Agent Skills](https://www.skills.sh) or Claude Code plugins.
-- **An agent that does not repaint the whole screen.** Claude Code must run with
-  `"tui": "default"`, not `"fullscreen"` — see the note under its install step.
-- **Node.js 22 or newer.** Nothing to build or configure after installing.
-- **A terminal with truecolor and Unicode.** Windows Terminal, iTerm2, Warp,
-  Ghostty, kitty, Alacritty, WezTerm, GNOME Terminal, the VS Code terminal, and
-  basically anything from this decade. The legacy `cmd.exe` console host is not
-  invited.
-- **Nothing else.** Zero npm dependencies, zero external binaries, zero API
-  keys, zero accounts. macOS, Linux and Windows.
 
 ## Install
 
-### Claude Code — as a plugin
+At the prompt of a Claude Code session:
+
+```
+/plugin install aiwaysmeme --marketplace Gn0m0-dei/AI-waysMeme
+```
+
+From a shell, the same thing is
+`claude plugin install aiwaysmeme --marketplace Gn0m0-dei/AI-waysMeme`.
+
+Or add the marketplace first and install from it — the route to take if you want
+to browse it in `/plugin` before installing:
 
 ```
 /plugin marketplace add Gn0m0-dei/AI-waysMeme
-/plugin install aiwaysmeme
+/plugin install aiwaysmeme@aiwaysmeme
 ```
 
-This registers `/aiwaysmeme:on` and `/aiwaysmeme:off` as real commands.
+In the desktop app, where `/plugin` does not run: click **+** next to the prompt
+box, then **Plugins**, **Add marketplace** with `Gn0m0-dei/AI-waysMeme`, then
+**Add plugin**.
 
-> **Turn off Claude Code's full-screen mode.** With `"tui": "fullscreen"` the
-> client owns the whole window and repaints it from its own model of the screen,
-> which knows nothing about the rows a meme occupies — the image comes out
-> shredded, with transcript text through the middle of it. Set `"tui": "default"`
-> in `~/.claude/settings.json` for inline rendering, or start a session with
-> `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1 claude`. This is not a tuning problem:
-> no amount of timing or resizing survives a full-viewport repaint.
+Updating is `claude plugin update aiwaysmeme@aiwaysmeme` from a shell, or
+**Update now** on the plugin's **Installed** tab in `/plugin`. The new version
+loads in your next session, or after `/reload-plugins` in a running one.
 
-### pi
+## Where it draws
 
-```bash
-pi install npm:aiwaysmeme
-```
+Claude Code draws the meme where the model's answer stands, and picks how by
+where you are. Nothing to configure.
 
-`git:github.com/Gn0m0-dei/AI-waysMeme` works too, if you would rather track the
-repository than the releases. It installs the skill and registers
-`/aiwaysmeme-on` and `/aiwaysmeme-off`.
+| Where | What you see |
+|---|---|
+| kitty or Ghostty, or iTerm2 3.5+ under Claude Code's fullscreen rendering (`/tui fullscreen`) | The real PNG. Captions of any length, baked in. |
+| Any other truecolor terminal — Warp, WezTerm, Windows Terminal, Alacritty, GNOME Terminal, the VS Code terminal, iTerm2 without fullscreen | Truecolor half blocks. The captions are baked into the picture only when every one of them fits in 15 columns (a CJK character or an emoji takes two) and the picture is at least 85 columns wide. One longer caption, or a narrower picture, and they are all printed in bold beside it instead, or above it when the picture would be too narrow to share a row. |
+| Behind tmux, GNU screen or Zellij, or in Neovim's or Emacs's terminal | Half blocks, whatever the terminal outside: nothing in the environment says whether a picture would make it through. Under tmux with `allow-passthrough` and `focus-events` on, and kitty or Ghostty outside it, `AIWAYSMEME_GRAPHICS=image` gets you the real PNG. |
+| The desktop app | The real PNG, for the first four memes of a message; any after them show as their captions. |
+| The VS Code extension and the mobile apps | The captions as text, such as `Drakeposting: WRITE MY OWN / USE ZOD`. They never draw pictures. |
 
-### opencode
+In the terminal, a meme that is still streaming shows a dim `meme…` until its
+block closes. If the picture cannot be fetched or decoded — no network, memegen
+having a day — you get the captions as dim text instead, and `claude --debug`
+logs why. A block naming a template that does not exist, or with the wrong
+number of captions, is shown as the code it is, with the reason under it.
 
-Add the plugin to `opencode.json` and it registers both commands and the skill
-in one step — opencode installs it from npm itself:
+## Requirements
 
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "plugin": ["aiwaysmeme"]
-}
-```
+- **Claude Code with plugin mods.** Tested on 2.1.353.
+- **A terminal with truecolor and Unicode**, for the half blocks. Basically
+  anything from this decade. The legacy `cmd.exe` console host is not invited.
+- **Network access to [memegen.link](https://memegen.link).** No key, no
+  account.
+- **Nothing else.** No Node.js, no npm install, no external binaries. The mod
+  runs inside Claude Code.
 
-The plugin never overwrites a command you configured yourself.
+## Known limitations
 
-Some distribution packages of opencode — the openSUSE Tumbleweed RPM among them
-— disable npm installs, and the plugin above never arrives: `opencode plugin
-aiwaysmeme -g` fails with `NpmInstallFailedError` and the log says `npm install
-disabled by distribution policy`. Point opencode at a clone instead, which works
-because this package has no runtime dependencies to install:
-
-```bash
-git clone https://github.com/Gn0m0-dei/AI-waysMeme.git ~/.config/opencode/packages/AI-waysMeme
-cd ~/.config/opencode/packages/AI-waysMeme && pnpm install && pnpm build
-```
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "plugin": ["~/.config/opencode/packages/AI-waysMeme/plugins/opencode.ts"]
-}
-```
-
-The build step is what puts the renderer in `dist/`; opencode loads the plugin
-itself straight from TypeScript.
-
-### Any Agent Skills host
-
-```bash
-npx skills add Gn0m0-dei/AI-waysMeme
-```
-
-Or copy the skill folder (`skills/aiwaysmeme/`, the one containing `SKILL.md`)
-into the skills directory your agent reads — `~/.claude/skills/aiwaysmeme/`,
-`~/.config/opencode/skills/aiwaysmeme/`, `~/.pi/agent/skills/aiwaysmeme/`, or
-the project-local equivalent.
-
-Installed this way there are no slash commands: ask for memes and the skill
-activates by description.
-
-| Host | Install | Commands |
-|---|---|---|
-| Claude Code | `/plugin install aiwaysmeme` | `/aiwaysmeme:on`, `/aiwaysmeme:off` |
-| pi | `pi install npm:aiwaysmeme` | `/aiwaysmeme-on`, `/aiwaysmeme-off` |
-| opencode | One line in `opencode.json` | The same two |
-| Any other Agent Skills host | `npx skills add …` | None; activates by description |
+- **Another plugin that listens to network requests.** If another plugin hooks
+  Claude Code's `http.fetch` — or `http.*`, or every event with `*`, as an
+  organisation's network guard may — Claude Code hands each download to it as
+  text, and a PNG does not survive being text. Every meme then falls back to
+  its captions, and `claude --debug` logs why.
+- **memegen.link sits behind Cloudflare**, which some networks block at times —
+  some Spanish internet providers during LaLiga matches, for one. Memes fall
+  back to their captions until memegen is reachable again; a VPN helps.
 
 ## How it works, for the three people who care
 
-**The image reaches your terminal even though the plugin has no terminal.** An
-AI client spawns its plugins without a controlling terminal: `/dev/tty` answers
-*device not configured* and stdout is busy carrying protocol traffic. But the
-terminal still belongs to some ancestor process, and `/dev/ttysNNN` is writable
-by path. AI-waysMeme walks up the process tree, finds the device and writes
-there. Nothing to configure. As a bonus, the frame never travels back through
-the model, so a 180 KB meme costs roughly zero tokens.
+**The model writes a fence, not a picture.** In meme mode the whole answer is a
+fenced block in the `meme` language: the template id on the first line, one
+caption per line. That costs a handful of tokens, and the picture never
+travels back through the model.
 
-**If the terminal speaks a graphics protocol, it gets the PNG.** iTerm2's
-`ESC]1337;File=` for Warp, iTerm2 and WezTerm; the kitty protocol for kitty and
-Ghostty; wrapped in tmux passthrough when `TMUX` is set. Real pixels, real
-Impact, captions of any length.
+````
+```meme
+drake
+WRITE MY OWN
+USE ZOD
+```
+````
 
-**Otherwise the meme is drawn with half blocks.** Every cell prints `▀` with the
-upper pixel as foreground colour and the lower one as background, so one text
-row carries two pixel rows. Cells are about 0.6 as wide as they are tall, which
-the layout accounts for — otherwise every portrait template comes out stretched.
-`AIWAYSMEME_CELL` is there if your font disagrees.
+**A Claude Code mod draws it in place.** `hooks/hooks.json` loads
+`hooks/register.tsx`, which hooks Claude Code's own rendering. In the terminal
+it takes over every top-level code block in the `meme` language; on the desktop,
+VS Code and mobile, where there are no code blocks to hook, it cuts the reply's
+markdown around each meme block and draws the meme between the pieces.
 
-**Short captions are baked in, long ones are not** — in half-block mode only. Up
-to 15 characters the text is rasterised into the image in proper Impact. Beyond
-that it would be an unreadable smudge at terminal resolution, so the blank
-template is fetched and the captions are printed as real terminal text beside
-the image. Side effect: it pushes you toward short captions, and short captions
-make better memes.
+**The picture comes from [memegen.link](https://memegen.link)** at the width it
+will be drawn, so there is nothing local to scale — the image is the URL. Never
+narrower than 40 pixels, because memegen answers anything tinier with a 422.
+A redirect is followed only within `api.memegen.link`: one that points anywhere
+else, your own machine or network included, leaves the captions as text.
 
-**The PNG decoder is 100 lines of `node:zlib`.** memegen only ever serves 8 bit
-non-interlaced RGB, and every image library that would handle this drags native
-binaries that fall over on a Windows install. Resizing happens server side, so
-there is nothing local to scale. The decoder was verified pixel for pixel
-against `sips`: zero difference per channel.
+**The real PNG where the terminal can show one.** On kitty or Ghostty, or iTerm2
+3.5+ under fullscreen rendering, the meme is a Claude Code `Image`: real pixels,
+real Impact, captions of any length. Which terminal you are in is read from
+`TERM` before `TERM_PROGRAM`, because the emulator sets the first itself while
+the second is inherited by whatever the shell starts — kitty opened from iTerm2
+still says `iTerm.app` there.
 
-**Memes come from [memegen.link](https://memegen.link).** No key, no account, no
-scraping — the image is the URL.
+**Otherwise it is drawn with half blocks.** Every cell is `▀` with the upper
+pixel as foreground colour and the lower one as background, so one text row
+carries two pixel rows. The cell's shape comes from the terminal's own report of
+its cell size; where none arrives (under tmux, say) `AIWAYSMEME_CELL` stands in,
+or 0.6. Get it wrong and every portrait template comes out stretched.
 
-**Under it all there is a small CLI**, `aiwaysmeme render <template> <captions>`,
-which is what the assistant calls and what does everything above. You never have
-to touch it, but `aiwaysmeme list` prints the catalogue if you are curious, and
-running it by hand is the quickest way to check your terminal.
+**Short captions are baked in, long ones are not** — in half blocks only, and
+all or nothing. When every caption fits in 15 display columns (a CJK character
+or an emoji takes two) and the picture is at least 85 columns wide, memegen
+rasterises them into the image in proper Impact. A longer caption would be an
+unreadable smudge at terminal resolution, and the picture carries either all
+the captions or none of them, so one long caption sends them all out: the blank
+template is fetched and the captions are printed, upper-cased, as real bold
+text beside the picture, or above it when the room is too narrow for both. Side
+effect: it pushes the model toward short captions, and short captions make
+better memes.
 
-**A full-screen client repaints over it.** A TUI that owns the whole window
-redraws from its own model of the screen, which knows nothing about the rows we
-wrote. In Claude Code that means setting `"tui": "default"` in
-`~/.claude/settings.json` — inline rendering leaves the meme alone. The frame
-reserves rows at the bottom for exactly this reason.
+**The PNG decoder is about 200 lines and one borrowed inflate.** memegen only
+ever serves 8-bit non-interlaced RGB. The hook runtime has no `zlib` and no
+`DecompressionStream`, and WebAssembly would have to be compiled through
+`$.wasm.compile`; a small pure-JS inflate is simpler. So `lib/png.ts` does the
+PNG part and a vendored copy of [fflate](https://github.com/101arrowz/fflate)
+does the inflate. Verified pixel for pixel against `sips`: zero difference per
+channel.
+
+**Why 0.1.x got painted over and 0.2.0 does not.** 0.1.x ran a CLI that found
+your terminal device by walking up the process tree and wrote the image
+straight to it, behind Claude Code's back. Claude Code redraws the screen from
+its own model of it, which knew nothing about those rows: in fullscreen
+rendering the meme came out shredded, with transcript text through the middle
+of it, and the only cure was to switch fullscreen off. In 0.2.0 the meme is an
+element of Claude Code's own tree, so the renderer knows every cell of it and
+repaints it like any other line of the conversation. Fullscreen included.
 
 ## The catalogue
 
 33 templates, each with a documented meaning, because a meme used against its
 meaning is just a picture. `success` is a small unlikely victory, `patrick` is
 moving a problem instead of solving it, `khaby-lame` is the one-liner you missed.
-Run `aiwaysmeme list`, or read
-[`skills/aiwaysmeme/SKILL.md`](skills/aiwaysmeme/SKILL.md) — that file is what
-the model reads to choose.
+Read [`skills/aiwaysmeme/SKILL.md`](skills/aiwaysmeme/SKILL.md) — that file is
+what the model reads to choose.
 
 ## Configuration
 
+Set these in the shell that starts Claude Code, or under `env` in
+`~/.claude/settings.json`.
+
 | Variable | Does what |
 |---|---|
-| `AIWAYSMEME_GRAPHICS` | `auto` (default), `none`, `iterm2`, `kitty`. Forces the tier. |
-| `AIWAYSMEME_OUTPUT` | `auto` (default) writes the terminal device; `stdout` lets the host print the frame. |
-| `AIWAYSMEME_TTY` | Write frames to this device instead of the detected one. |
-| `AIWAYSMEME_COLS` | Override the terminal width used for layout. |
-| `AIWAYSMEME_ROWS` | Override the terminal height used for layout. |
-| `AIWAYSMEME_CELL` | Cell width divided by height. Default `0.6`. |
+| `AIWAYSMEME_GRAPHICS` | `auto` (default) picks per terminal, `image` forces the real PNG, `cells` forces half blocks. Case-sensitive; any other value means `auto`. Under tmux, `image` needs tmux's `allow-passthrough` and `focus-events` on and kitty or Ghostty outside it; a terminal that cannot show an image gets the captions as text when forced to `image`. |
+| `AIWAYSMEME_CELL` | Cell width divided by height, used only when the terminal does not report its cell size, as under tmux. Default `0.6`. |
+
+## Upgrading from 0.1.x
+
+- **AI-waysMeme is a Claude Code plugin and nothing else now.** The pi package,
+  the opencode plugin, the npm package and the `aiwaysmeme` CLI are gone, and so
+  is the skills.sh listing: the skill alone draws nothing without the mod. The
+  `aiwaysmeme` 0.1.1 package stays on npm, frozen; it gets no fixes.
+- **Update the plugin** with `claude plugin update aiwaysmeme@aiwaysmeme`.
+- **Remove any 0.1.x copy of the skill installed on its own**, with
+  `npx skills add` or by copying the folder: delete
+  `~/.claude/skills/aiwaysmeme/`, or a project's `.claude/skills/aiwaysmeme/`.
+  That copy still tells the model to run the CLI, and it competes with the
+  plugin's own skill.
+- **Fullscreen is fine.** Drop `"tui": "default"` from your settings, or
+  `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1` from your environment, if you only
+  set them for this. iTerm2 even needs fullscreen to show the real image.
+- **`AIWAYSMEME_GRAPHICS` takes new values.** `none`, `iterm2` and `kitty` are
+  gone: use `cells` for half blocks or `image` for the real PNG.
+- **`AIWAYSMEME_COLS`, `AIWAYSMEME_ROWS`, `AIWAYSMEME_OUTPUT` and
+  `AIWAYSMEME_TTY` are gone.** Claude Code tells the mod how much room it has,
+  and there is no terminal device to write to any more.
+- **Node.js is no longer required.** The mod runs inside Claude Code.
+
+## Developing
+
+```bash
+pnpm install
+claude --plugin-dir .
+```
+
+`pnpm check-skill` runs on Node.js 22.7 or newer, for
+`--experimental-transform-types`; the plugin itself needs no Node at all.
+
+`claude --plugin-dir .` runs a session with your working copy loaded, and is
+also what writes `.claude-plugin/types/`, the TypeScript declarations of the
+plugin API, which `pnpm typecheck` needs. The folder is ignored by git: load the
+plugin once before the first typecheck, and again after Claude Code updates.
+
+| Script | What it runs |
+|---|---|
+| `pnpm test` | `claude plugin test .`, then `pnpm check-skill` |
+| `pnpm check-skill` | Checks every row of the skill's catalogue — id, caption count, meaning, slots — against `lib/templates.ts`, and that every meme block in the skill and the commands is one the mod finds and parses |
+| `pnpm typecheck` | `tsc` over the mod and the tests, then over `scripts/` |
+| `pnpm lint` | Biome |
+
+`claude plugin validate .` reads the manifest and the hooks module the way
+Claude Code will, before any session loads them.
 
 ## Layout
 
 ```
-skills/aiwaysmeme/       # the skill itself — portable to any Agent Skills host
-└── SKILL.md              # the catalogue, the rules, the worked examples
-
-.claude-plugin/           # Claude Code plugin manifest and marketplace entry
-commands/                 # /aiwaysmeme:on · off — read by all three hosts
-plugins/opencode.ts       # opencode plugin: registers them, plus the skill
-extensions/               # pi extension: registers them
-bin/aiwaysmeme.ts        # the CLI: render, list
-lib/                      # templates, memegen, png, fit, graphics, terminal, render
-test/                     # pnpm test
+.claude-plugin/           # plugin manifest and marketplace entry
+hooks/                    # the mod
+├── hooks.json            # names register.tsx as the hooks module
+├── register.tsx          # the ui.render hooks: CodeBlock, AssistantMessage
+├── message.ts            # cuts a reply's markdown around its meme blocks
+├── scene.ts              # what a meme block becomes, from request to scene
+├── meme-view.tsx         # a scene as Claude Code elements
+├── failure.ts            # a thrown error as words for the debug log
+└── fetch-bytes.ts        # the download from memegen
+lib/                      # templates, fence parser, graphics choice, layout,
+                          # memegen URLs, PNG decoder, half-block raster
+vendor/fflate/            # fflate 0.8.4 (browser ESM build), MIT, unmodified
+skills/aiwaysmeme/        # SKILL.md: the rules, the catalogue, the examples
+commands/                 # /aiwaysmeme:on · off
+scripts/check-skill.ts    # keeps the skill and lib/templates.ts in step
+test/                     # claude plugin test
 ```
 
-The command files are deliberately thin. All three hosts read the same two
-files rather than each keeping a copy, so a change is one edit and no host can
-drift away from another.
-
-Nothing ships in a host's local configuration directory: `.claude/`, `.opencode/`
-and `.agents/` are where *your* machine keeps its agent settings, so they are
-ignored here like in any other repository. Each host is pointed at the visible
-directories above through its own manifest instead.
+Nothing ships in a host's local configuration directory: `.claude/` is where
+*your* machine keeps its agent settings, so it is ignored here like in any
+other repository.
 
 ## Credits
 
-Memes served by [memegen.link](https://memegen.link). Templates belong to the
+Memes served by [memegen.link](https://memegen.link). PNG inflate by
+[fflate](https://github.com/101arrowz/fflate), MIT. Templates belong to the
 internet. The bad idea is mine.
 
 ## License

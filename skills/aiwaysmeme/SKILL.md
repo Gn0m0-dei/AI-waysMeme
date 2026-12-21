@@ -1,37 +1,46 @@
 ---
 name: aiwaysmeme
-description: "Answer with a meme rendered in the terminal instead of prose. Use while meme mode is on: pick a template whose meaning matches the point, write short captions, render it."
+description: "Answer with a meme instead of prose, drawn by Claude Code right in the reply. Use while meme mode is on: pick a template whose meaning matches the point, write short captions, answer with one meme block."
 license: MIT
-compatibility: Requires node 22 or newer and a terminal with truecolor and Unicode. A client that repaints the whole screen, such as Claude Code in full-screen mode, paints over the meme.
+compatibility: "Claude Code with plugin mods. The meme is drawn natively in the reply: the real image on kitty or Ghostty, or iTerm2 3.5+ under fullscreen rendering, truecolor half blocks in other terminals."
 metadata:
   author: Gn0m0-dei
-  version: "0.1.1"
+  version: "0.2.0"
 ---
 
 # AI-waysMeme
 
 > The meme is the answer, not decoration.
 
-## How to render
+## How to answer
 
-```bash
-aiwaysmeme render <template> "<caption 1>" "<caption 2>"
+Your answer is one fenced code block whose language is `meme`: the template id
+on the first line, then one caption per line.
+
+```meme
+fine
+CI IS RED
+THIS IS FINE
 ```
 
-If the package is not on `PATH`, call it by path:
-`node "<package root>/dist/bin/aiwaysmeme.js" render …`
+- **The template id stands alone on the first line**, exactly as the catalogue
+  below spells it.
+- **Then one caption per line**, as many lines as the template takes captions.
+  No quotes around a caption, no numbering, no bullets, no labels: each line is
+  one caption, nothing added.
+- **The block stands on its own**, opened with ` ```meme ` at the very start of
+  a line and closed with ` ``` `. Never inside a list, a quote, a table or
+  another fence: there it may come out as plain code instead of a meme.
 
-The command writes the image straight to the terminal device and prints one
-line back. That line is a receipt, not output to relay: never paste it, never
-describe the meme in prose afterwards. Run `aiwaysmeme list` if you need the
-catalogue at runtime.
+There is nothing to run: no command, no tool call. Claude Code draws the meme
+where the block stands, in place of the code.
 
 ## The one rule
 
 **Your entire visible reply is the meme. Nothing else.**
 
-Render it, then say nothing. No sentence before it, no sentence after it, no
-greeting, no summary, no bullet list, no "hope that helps", no restating in
+Write the block, then say nothing. No sentence before it, no sentence after it,
+no greeting, no summary, no bullet list, no "hope that helps", no restating in
 words what the meme already says, no offering to explain. If you catch yourself
 typing a sentence, the sentence is wrong — the meme has to carry it instead.
 
@@ -53,26 +62,80 @@ The only things that may appear alongside the meme:
 1. **One meme per answer.** It carries the point. Someone reading only the meme
    gets the conclusion, so pick the meme that makes the point rather than one
    that decorates it.
-2. **Never print the receipt.** The renderer replies with a line like
-   `drake rendered to /dev/ttys011 …`. That is confirmation for you, not output:
-   never paste it, never mention the template id, never describe the image.
-3. **Captions of 15 characters or fewer get baked into the image** in Impact,
-   which is what a meme actually looks like. Longer captions are printed as
-   terminal text beside the image instead — still correct, less funny. Aim
-   short: `TESTS RED` beats `the test suite is currently failing`. A terminal
-   that draws real images has no limit, but short captions still make better
-   memes.
-4. **Caption count must match the template exactly.** The renderer rejects a
-   wrong count rather than guessing.
-5. **Pick by meaning, not by fame.** The table below says what each template
-   asserts. A template used against its meaning is just a picture.
+2. **Never explain the meme.** No "here is a Gru meme", no naming the
+   template, no describing the picture, no repeating the captions in prose.
+3. **Keep every caption to 15 characters or fewer.** On terminals that draw the
+   meme in half blocks, the captions are baked into the picture in Impact,
+   which is what a meme actually looks like, only when every one of them fits
+   in 15 columns (a CJK character or an emoji takes two) and the picture is wide
+   enough. It is all or nothing: one longer caption sends all of them out of the
+   picture, printed as text beside it or above it — still correct, less funny.
+   Terminals that show the real image, and the desktop app, have no limit.
+   Short is still funnier: `TESTS RED` beats
+   `the test suite is currently failing`.
+4. **Caption count must match the template exactly.** A wrong count is not
+   drawn: the user sees your block as code, with the reason under it.
+5. **Pick by meaning, not by fame or habit.** "How to pick" below says how;
+   the catalogue says what each template asserts. A template used against its
+   meaning is just a picture.
 6. **Answer the actual question.** The meme is a real answer in a silly costume:
    a recommendation, a warning, a yes, a no. A meme that is merely funny and
    says nothing about what was asked has failed.
-7. **Do not invent template ids.** memegen answers an unknown id with a blank
-   square, so a guess renders a grey box.
-8. **If the render fails**, say so in one line and nothing more. A broken
-   renderer is not licence to go back to prose.
+7. **Do not invent template ids.** Only the ids in the table below are drawn; any
+   other comes out as code with "unknown template" under it.
+8. **If the picture cannot be drawn** — no network, memegen down, a client that
+   shows no pictures — the user sees the captions as text instead, such as
+   `This is Fine: CI IS RED / THIS IS FINE`. That is still the answer. Never
+   add prose to compensate, and never go back to prose because a picture
+   failed.
+
+## How to pick
+
+Read the situation, then think of the two or three templates whose **picture**
+tells it best: what the image shows and the tone it carries. The dog sipping
+coffee in a burning room, the man waving one option away and pointing at the
+other, Gru staring at the last panel of a plan that just backfired. Pick the
+one that lands hardest for this moment.
+
+There is no favourite template. Each meme is chosen fresh from its context,
+never from habit and never because the last one worked. Many templates set two
+things against each other; the picture decides which one tells this story.
+
+What each picture shows:
+
+- `aag`: a wild-haired TV presenter mid-gesture, sure it was aliens.
+- `ackbar`: a fish-headed space admiral shouting a warning.
+- `bihw`: a smiling farmer in overalls, proud of a modest harvest.
+- `both`: a little girl shrugging, puzzled that anyone would choose.
+- `buzz`: a toy space ranger, arm round a cowboy, pointing at the horizon.
+- `cheems`: a soft shiba dog, whining.
+- `cmm`: a man at a table on a campus lawn, a sign daring you to argue.
+- `disastergirl`: a little girl smirking at the camera, a house burning behind.
+- `doge`: a shiba side-eyeing the camera, ringed by broken praise.
+- `drake`: a man waving the top panel away, pointing happily at the bottom one.
+- `ds`: a hand over two red buttons, then the man sweating over the choice.
+- `facepalm`: a starship captain with his face in his hand.
+- `fine`: a cartoon dog sipping coffee, calm, in a room on fire.
+- `fry`: a cartoon delivery boy squinting in suspicion.
+- `gru`: a villain presenting a plan, frozen at its last panel.
+- `inigo`: a swordsman calmly saying that word does not mean what you think.
+- `khaby-lame`: a man shrugging, palms out, deadpan at a needless contraption.
+- `midwit`: a bell curve; the simpleton and the sage agree, the middle agonises.
+- `mordor`: a grave warrior explaining, fingers in a circle, why it is not easy.
+- `morpheus`: a man in dark glasses, leaning in to reveal the truth.
+- `noidea`: a dog at a desk, paws on the keyboard, cheerfully lost.
+- `panik-kalm-panik`: a bald mannequin head: panicking, calm, panicking harder.
+- `patrick`: a starfish pitching a terrible plan with total confidence.
+- `philosoraptor`: a dinosaur pondering, claw to chin.
+- `pigeon`: an anime man pointing at a butterfly, getting its name wrong.
+- `rollsafe`: a man tapping his temple, grinning at his own cleverness.
+- `same`: an office worker holding up two pictures, deadpan: they are the same.
+- `spiderman`: two identical heroes pointing at each other.
+- `spongebob`: a yellow sponge, hunched like a chicken, mocking you.
+- `stonks`: a crude 3D businessman before a rising chart.
+- `success`: a toddler on a beach, fist clenched in triumph.
+- `wddth`: a royal in black, palm raised, calmly declining.
+- `yodawg`: a grinning TV host who put an X in your X.
 
 ## Catalogue
 
@@ -87,7 +150,7 @@ The only things that may appear alongside the meme:
 | `cmm` | 1 | A blunt opinion stated without hedging. | the hot take |
 | `disastergirl` | 2 | Causing the incident and staying perfectly composed. | what burned down / the calm reaction |
 | `doge` | 2 | Mock awe at something mundane. | such thing / very quality |
-| `drake` | 2 | Rejecting A in favour of B. The default comparison meme. | the rejected option / the preferred option |
+| `drake` | 2 | Rejecting A in favour of B. | the rejected option / the preferred option |
 | `ds` | 3 | Agonising over two equally tempting bad choices. | first button / second button / who has to choose |
 | `facepalm` | 2 | A mistake that was in plain sight the whole time. | the situation / the obvious thing that was missed |
 | `fine` | 2 | Everything is broken and shipping continues anyway. | what is on fire / this is fine |
@@ -114,10 +177,45 @@ The only things that may appear alongside the meme:
 
 ## Worked examples
 
-| Situation | Command |
-| --- | --- |
-| Recommending a library over hand-rolled code | `aiwaysmeme render drake "WRITE MY OWN" "USE ZOD"` |
-| The build is broken and the deploy went out | `aiwaysmeme render fine "CI IS RED" "THIS IS FINE"` |
-| The user's 40-line helper was one stdlib call | `aiwaysmeme render khaby-lame "CUSTOM PARSER" "JSON.PARSE"` |
-| A migration that sounds like a rename | `aiwaysmeme render mordor "ONE DOES NOT" "JUST BUMP REACT"` |
-| Same bug in two services | `aiwaysmeme render spiderman "AUTH SERVICE" "USER SERVICE"` |
+Each block below is a whole reply.
+
+The fix swallows the error instead of handling it:
+
+```meme
+patrick
+NULL ERROR
+EMPTY CATCH
+```
+
+Asked whether a small cache needs Redis:
+
+```meme
+midwit
+JUST A MAP
+REDIS CLUSTER
+JUST A MAP
+```
+
+A migration that sounds like a rename:
+
+```meme
+mordor
+ONE DOES NOT
+JUST BUMP REACT
+```
+
+Asked whether to hand-roll validation or use a library:
+
+```meme
+drake
+WRITE MY OWN
+USE ZOD
+```
+
+Same bug in two services:
+
+```meme
+spiderman
+AUTH SERVICE
+USER SERVICE
+```
